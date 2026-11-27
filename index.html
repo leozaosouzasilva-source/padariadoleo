@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+    <!-- Aqui e o HEAD de configurações da página -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria do Léo</title>
+
+ <!-- Aqui estou puxando uma fonte do Google -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gatic.com" crossorigin=>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap"
+    rel="stylesheet">
+
+<!-- Aqui estou ligando os arquivos de estilo o CSS -->
+
+ <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Aqui e a tela de abertura, com a logo piscando, que aparece antes do site -->
+
+<div id="splash" class="splash" role="status" aria-label="Carregando a página">
+    <img src="img/logo-animado.svg" alt="Logo da Padaria do Leo" class="splash__logo">
+    <p class="splash__nome">Padaria do Leo</p>
+</div>
+
+<!-- Agora vou montar o cabeçãlho com a Logo -->
+
+<header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+
+      <a href="#inicio" class="logo">
+        <img src="img/logo.svg" alt="Logo da Padaria do Leo" width="56" height="56">
+        <span>Padaria do Leo</span>
+      </a>
+
+      <!-- Aqui estou estruturando os botões do menu -->
+
+      <button id="btn-menu" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+        &#x2630;
+      </button>
+
+      <nav id="menu" class="menu" aria-label="Menu principal">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#encomenda">Encomendas</a>
+        <a href="#pedido">&#x1F6D2; Pedido (<span id="contador">0</span>)</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- Incio do Titulo principal e os botões para o cardápio -->
+
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h1>Pão quentinho, todo dia</h1>
+        <p>Pães artesanais, doces e café fresco feitos com carinho para começar bem o seu dia.</p>
+        <a href="#cardapio" class="btn">Ver cardápio</a>
+      </div>
+    </section>
+
+    <!-- Filtros e Cards dos Produtos (Cardápio)-->
+
+    <section id="cardapio" class="secao">
+      <div class="container">
+        <h2>Nosso cardápio</h2>
+
+        <div class="filtros">
+          <button class="filtro ativo" data-categoria="todos">Todos</button>
+          <button class="filtro" data-categoria="paes">Pães</button>
+          <button class="filtro" data-categoria="doces">Doces</button>
+          <button class="filtro" data-categoria="bebidas">Bebidas</button>
+        </div>
+
+        <div class="grade-produtos">
+
+          <article class="produto" data-categoria="paes"
+                   data-nome="Pão francês (unidade)" data-preco="0.80">
+            <span class="produto__emoji" aria-hidden="true">&#x1F956;</span>
+            <h3>Pão francês</h3>
+            <p>Crocante por fora, macio por dentro.</p>
+            <p class="produto__preco">R$ 0,80</p>
+            <button class="btn btn--pequeno btn-adicionar">Adicionar</button>
+          </article>
+
+          <article class="produto" data-categoria="paes"
+                   data-nome="Pão de queijo (unidade)" data-preco="3.50">
+            <span class="produto__emoji" aria-hidden="true">&#x1F9C0;</span>
+            <h3>Pão de queijo</h3>
+            <p>Quentinho, saindo do forno toda hora.</p>
+            <p class="produto__preco">R$ 3,50</p>
+            <button class="btn btn--pequeno btn-adicionar">Adicionar</button>
+          </article>
+
+          <article class="produto" data-categoria="doces"
+                   data-nome="Croissant" data-preco="7.00">
+            <span class="produto__emoji" aria-hidden="true">&#x1F950;</span>
+            <h3>Croissant</h3>
+            <p>Folhado e amanteigado.</p>
+            <p class="produto__preco">R$ 7,00</p>
+            <button class="btn btn--pequeno btn-adicionar">Adicionar</button>
+          </article>
+
+          <article class="produto" data-categoria="doces"
+                   data-nome="Bolo de cenoura (fatia)" data-preco="6.50">
+            <span class="produto__emoji" aria-hidden="true">&#x1F370;</span>
+            <h3>Bolo de cenoura</h3>
+            <p>Com cobertura de chocolate.</p>
+            <p class="produto__preco">R$ 6,50</p>
+            <button class="btn btn--pequeno btn-adicionar">Adicionar</button>
+          </article>
+
+          <article class="produto" data-categoria="bebidas"
+                   data-nome="Café coado" data-preco="4.00">
+            <span class="produto__emoji" aria-hidden="true">&#x2615;</span>
+            <h3>Café coado</h3>
+            <p>Feito na hora, bem cheiroso.</p>
+            <p class="produto__preco">R$ 4,00</p>
+            <button class="btn btn--pequeno btn-adicionar">Adicionar</button>
+          </article>
+
+          <article class="produto" data-categoria="bebidas"
+                   data-nome="Suco natural" data-preco="6.00">
+            <span class="produto__emoji" aria-hidden="true">&#x1F34A;</span>
+            <h3>Suco natural</h3>
+            <p>Laranja espremida na hora.</p>
+            <p class="produto__preco">R$ 6,00</p>
+            <button class="btn btn--pequeno btn-adicionar">Adicionar</button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Agora aqui estou escrevendo um pequeno texto sobre a padaria -->
+
+    <section id="sobre" class="secao secao--alt">
+      <div class="container container--estreito">
+        <h2>Sobre a padaria</h2>
+        <p>A Padaria do Leo nasceu da paixão por pão feito com calma. Aqui tudo é preparado
+           todos os dias, com ingredientes selecionados e muito carinho.</p>
+      </div>
+    </section>
+
+    <!-- Aqui estou tratando sobre os pedidos, ele começa vazio, e o conteudo do .JS Preeenche-->
+
+    <section id="pedido" class="secao">
+      <div class="container container--estreito">
+        <h2>Seu pedido</h2>
+        <ul id="lista-pedido" class="lista-pedido"></ul>
+        <p class="total">Total: <strong id="total-pedido">R$ 0,00</strong></p>
+        <button id="btn-limpar" class="btn btn--secundario">Limpar pedido</button>
+      </div>
+    </section>
+
+    <!-- Encomendas - aqui e o formulario (validação feita no .JS) -->
+
+    <section id="encomenda" class="secao secao--alt">
+      <div class="container container--estreito">
+        <h2>Faça sua encomenda</h2>
+        <p>Bolos e salgados para festas? Conte para a gente.</p>
+
+        <form id="form-encomenda" novalidate>
+
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome">
+            <span class="erro" id="erro-nome"></span>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" placeholder="(63) 99999-9999">
+            <span class="erro" id="erro-telefone"></span>
+          </div>
+
+          <div class="campo">
+            <label for="data">Data de retirada</label>
+            <input type="date" id="data">
+            <span class="erro" id="erro-data"></span>
+          </div>
+
+          <div class="campo">
+            <label for="detalhes">O que você precisa?</label>
+            <textarea id="detalhes" rows="4"></textarea>
+            <span class="erro" id="erro-detalhes"></span>
+          </div>
+
+          <button type="submit" class="btn">Enviar encomenda</button>
+          <p id="sucesso-encomenda" class="sucesso" role="status"></p>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Informações que estão no rodapé da página -->
+
+  <footer class="rodape">
+    <p>&copy; 2026 Padaria do Leo - Aberta todos os dias, das 6h às 19h</p>
+    <p>Projeto acadêmico (ADS)</p>
+  </footer>
+
+<!-- Aqui eu coloquei o .JS no final, para primeiro ele carregar a pagina, depois o script -->
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

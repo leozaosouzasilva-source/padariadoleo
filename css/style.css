@@ -1,0 +1,544 @@
+/* Aqui coloquei as variaveis e Reset, achei mais facil estruturar */
+:root {
+  --marrom: #5a3418;
+  --marrom-claro: #8a5a33;
+  --creme: #fbf3e4;
+  --creme-escuro: #f1e2c8;
+  --dourado: #c8892b;
+  --texto: #3a2412;
+  --branco: #ffffff;
+  --erro: #c0392b;
+  --sucesso: #2e7d32;
+  --fonte-titulo: "Playfair Display", Georgia, serif;
+  --fonte-texto: "Segoe UI", Arial, sans-serif;
+}
+
+/* Reset: tira as margens padrão do navegador e faz a largura contar com borda e espaçamento */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Faz os links do menu rolarem até a seção */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background: var(--creme);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Container: centraliza o conteúdo mas nunca passa de 1200px */
+
+.container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+/* Versão mais estreita, para textos e formulários */
+
+.container--estreito {
+  width: min(680px, 92%);
+}
+
+/* Tipografia */
+
+h1, h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2.2rem;
+  color: var(--marrom);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+h3 {
+  font-size: 1.25rem;
+  color: var(--marrom);
+}
+
+/* Botões - o .btn coloquei como botão principal e as variações so muda o que for diferente dele */
+
+.btn {
+  display: inline-block;
+  background: var(--dourado);
+  color: var(--branco);
+  border: 2px solid var(--dourado);
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background: var(--marrom);
+  border-color: var(--marrom);
+}
+
+/* Fiz um efeito de "apertar" ao clicar */
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--pequeno {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.btn--secundario {
+  background: transparent;
+  color: var(--marrom);
+  border-color: var(--marrom);
+}
+
+.btn--secundario:hover {
+  background: var(--marrom);
+  color: var(--branco);
+}
+
+/* Aqui alojei o cabeçalho e o menu */
+
+/* fixa o cabeçalho, acompanha a rolagem e fica sempre no topo */
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--marrom);
+  color: var(--creme);
+}
+
+/* flex: logo de um lado e menu do outro */
+
+.cabecalho__conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--creme);
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.menu a {
+  color: var(--creme);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  color: var(--dourado);
+}
+
+/* No computador o botão do menu fica escondido. Ele só aparece no celular */
+.btn-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--creme);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* incio do site */
+/* tentei fazer um degradê, sem usar a imagem */
+
+.hero {
+  background: linear-gradient(135deg, var(--marrom), var(--marrom-claro));
+  color: var(--creme);
+  text-align: center;
+  padding: 6rem 0;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  margin-bottom: 1rem;
+}
+
+/* fiz para impedir que as linhas ficassem longas demais */
+
+.hero p {
+  max-width: 560px;
+  margin: 0 auto 2rem;
+  font-size: 1.15rem;
+}
+
+/* SEÇÕES */
+
+.secao {
+  padding: 4rem 0;
+}
+
+/* Cor de fundo alternada para separar as seções */
+.secao--alt {
+  background: var(--creme-escuro);
+}
+
+.secao p {
+  text-align: center;
+}
+
+/* Filtos do Cardápio */
+
+.filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+
+.filtro {
+  padding: 0.5rem 1.3rem;
+  border: 2px solid var(--marrom);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--marrom);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Sem espaço entre os dois: elemento que tem as DUAS classes. É o botão selecionado (o JS coloca e tira a classe "ativo") */
+.filtro.ativo {
+  background: var(--marrom);
+  color: var(--creme);
+}
+
+/* Aqui estruturo os cards dos produtos */
+
+/* Grade responsiva: cria quantas colunas de no mínimo 240px couberem na tela. Em tela grande ficam 4 por linha e no
+   celular ela se ajusta sozinha */
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.produto {
+  background: var(--branco);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(90, 52, 24, 0.12);
+  transition: transform 0.2s;
+}
+
+/* efeito para o card subir um pouquinho quando o mouse passa por cima */
+.produto:hover {
+  transform: translateY(-4px);
+}
+
+.produto__emoji {
+  display: block;
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.produto p {
+  color: #6b5543;
+  font-size: 0.95rem;
+}
+
+/* Com espaço: o .produto__preco que está DENTRO de .produto.
+   É mais específico que ".produto p", por isso a cor do preço vence */
+.produto .produto__preco {
+  color: var(--marrom);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0.6rem 0 1rem;
+}
+
+/* Classe usada pelo JavaScript para esconder os produtos
+   que não fazem parte do filtro escolhido */
+.escondido {
+  display: none;
+}
+
+/* PEDIDO os itens são criados pelo JavaScript, o CSS só dá o visual */
+.lista-pedido {
+  list-style: none;
+  background: var(--branco);
+  border-radius: 12px;
+  padding: 0.5rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* Nome à esquerda; valor e botão à direita */
+.item-pedido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--creme-escuro);
+}
+
+/* O último item não precisa da linha de baixo */
+
+.item-pedido:last-child {
+  border-bottom: none;
+}
+
+/* flex: 1 faz o nome ocupar todo o espaço que sobrar */
+
+.item-pedido__nome {
+  flex: 1;
+}
+
+.item-pedido__remover {
+  background: none;
+  border: 1px solid var(--erro);
+  color: var(--erro);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+
+/* Mensagem "Seu pedido está vazio" */
+
+.vazio {
+  text-align: center;
+  color: #6b5543;
+  padding: 1rem 0;
+}
+
+.total {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.total strong {
+  color: var(--marrom);
+}
+
+/* # é para id e . é para classe: o .btn que está dentro de #pedido. block + margin auto centraliza o botão */
+#pedido .btn {
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* FORMULÁRIO */
+/* column: faz o rótulo fica em cima e o campo embaixo */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.1rem;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+/* inherit: o campo usa a mesma fonte do site*/
+
+input,
+textarea {
+  padding: 0.7rem;
+  border: 2px solid #d8c4a4;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--branco);
+  color: var(--texto);
+}
+
+/* :focus = quando o campo está selecionado (cursor dentro) */
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--dourado);
+}
+
+/* Campo com erro: o JavaScript coloca e tira essa classe */
+
+input.invalido,
+textarea.invalido {
+  border-color: var(--erro);
+}
+
+/* min-height reserva o espaço da mensagem de erro, assim
+   o layout não "pula" quando ela aparece */
+
+.erro {
+  color: var(--erro);
+  font-size: 0.9rem;
+  min-height: 1.3rem;
+}
+
+.sucesso {
+  color: var(--sucesso);
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+#form-encomenda .btn {
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* RODAPÉ */
+
+.rodape {
+  background: var(--marrom);
+  color: var(--creme);
+  text-align: center;
+  padding: 1.8rem 0;
+  font-size: 0.95rem;
+}
+
+
+/* Tela de abertura (splash) - cobre a pagina inteira com a logo e o nome. O JavaScript tira a tela quando o site carregar */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  background: var(--creme);
+  transition: opacity 0.6s, visibility 0.6s;
+
+  /* Plano B: se o JavaScript falhar, a tela some sozinha em 10s */
+  animation: splash-sumir 0.6s ease 10s forwards;
+}
+
+/* Classe colocada pelo JavaScript: faz a tela desaparecer suave */
+
+.splash--saindo {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Logo pulsando de leve (os olhos piscam dentro do proprio SVG) */
+
+.splash__logo {
+  width: 160px;
+  height: auto;
+  animation: splash-pulsar 1.6s ease-in-out infinite;
+}
+
+.splash__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--marrom);
+}
+
+@keyframes splash-pulsar {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+@keyframes splash-sumir {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Quem prefere menos movimento no sistema nao ve o pulsar */
+
+@media (prefers-reduced-motion: reduce) {
+  .splash__logo {
+    animation: none;
+  }
+}
+
+
+/*  RESPONSIVO (celular e tablet) Tudo aqui dentro só vale quando a tela tem até 768px.*/
+
+@media (max-width: 768px) {
+
+  /* Mostra o botão do menu */
+
+  .btn-menu {
+    display: block;
+  }
+
+  /* O menu vira uma lista vertical, escondida por padrão, que aparece logo abaixo do cabeçalho */
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.2rem;
+    background: var(--marrom);
+    border-top: 1px solid var(--marrom-claro);
+  }
+
+  /* A classe "aberto" é colocada pelo JavaScript ao clicar no botão do menu. Ela faz o menu aparecer */
+  
+  .menu.aberto {
+    display: flex;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .hero {
+    padding: 4rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .splash__logo {
+    width: 130px;
+  }
+
+  .splash__nome {
+    font-size: 1.9rem;
+  }
+}
